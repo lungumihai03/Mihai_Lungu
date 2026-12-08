@@ -814,26 +814,43 @@ typeWriter();
 			</h3>
 			<hr class="max">
 
-			<script>
-				(function() {
-					const startYear = 2025;
-					const startMonth = 10; // Octombrie (1-12)
+			
+<script>
+    (function() {
+        const startYear = 2025;
+        const startMonth = 10; // Octombrie (1-12)
 
-					function calcMonthsDiff(startY, startM) {
-						const now = new Date();
-						const y = now.getFullYear();
-						const m = now.getMonth() + 1; // 1-12
+        function calcMonthsDiff(startY, startM) {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = now.getMonth() + 1;
 
-						return (y - startY) * 12 + (m - startM);
-					}
+            return (y - startY) * 12 + (m - startM);
+        }
 
-					const span = document.getElementById("monthsWorked");
-					if (span) {
-						const months = calcMonthsDiff(startYear, startMonth);
-						span.textContent = `(${months} month${months !== 1 ? 's' : ''} of experience)`;
-					}
-				})();
-			</script>
+        const span = document.getElementById("monthsWorked");
+
+        if (span) {
+            const totalMonths = calcMonthsDiff(startYear, startMonth);
+
+            const years = Math.floor(totalMonths / 12);
+            const months = totalMonths % 12;
+
+            let experience = "";
+
+            if (years > 0) {
+                experience += `${years} year${years !== 1 ? 's' : ''}`;
+            }
+
+            if (months > 0) {
+                experience += `${years > 0 ? ' and ' : ''}${months} month${months !== 1 ? 's' : ''}`;
+            }
+
+            span.textContent = `(${experience} of experience)`;
+        }
+    })();
+</script>
+
 
 	</div>
 		<div class="education" id="education">
